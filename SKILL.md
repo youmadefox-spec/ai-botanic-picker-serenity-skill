@@ -100,6 +100,10 @@ Examples:
 
 ## Research Workflow
 
+Use `references/evidence-checklist.md` when the task requires a stricter evidence audit, especially for A-shares, small caps, supplier claims, or crowded AI narratives.
+
+Use `scripts/score_candidate.py` when the user provides dimension scores and wants a quick Industrial Bottleneck Score, classification, and entry-score adjustment. Do not let the script replace evidence quality judgment.
+
 ### Step 1 — Identify the Demand Shock
 State the demand shock clearly. Do not proceed until it is specific.
 

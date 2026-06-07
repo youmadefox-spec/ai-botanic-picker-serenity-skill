@@ -1,0 +1,13 @@
+{
+  "name": "Example TLVR Supplier",
+  "twelve_month_gain_percent": 120,
+  "scores": {
+    "why_now": 17,
+    "failure_cost_jump": 18,
+    "mandatory_adoption": 12,
+    "supplier_scarcity": 11,
+    "financial_validation": 9,
+    "recurring_revenue": 7,
+    "mispricing_old_label": 4
+  }
+}

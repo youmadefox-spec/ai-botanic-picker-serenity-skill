@@ -1,0 +1,7 @@
+interface:
+  display_name: "AI Botanic Picker"
+  short_description: "Find AI infrastructure bottleneck stocks"
+  default_prompt: "Use $ai-botanic-picker-serenity to analyze an AI infrastructure stock candidate and separate thesis quality from entry attractiveness."
+
+policy:
+  allow_implicit_invocation: true
