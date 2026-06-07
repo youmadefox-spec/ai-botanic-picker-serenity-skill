@@ -1,5 +1,7 @@
 # AI Botanic Picker / Serenity Skill
 
+[中文介绍与安装说明](README_CN.md)
+
 A Codex/Claude skill for Serenity-style public equity discovery in AI infrastructure. It starts from AI system architecture, identifies physical bottlenecks, maps upstream supply-chain chokepoints, and scores public-market proxies before the market fully prices the exposure.
 
 ## What It Does
