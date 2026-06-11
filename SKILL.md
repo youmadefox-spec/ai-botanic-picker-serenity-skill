@@ -1,7 +1,7 @@
 ---
 name: investment-os
 description: >-
-  Investment OS v1.1 — Serenity/AI Botanic Picker 瓶颈挖掘框架（决定买什么：架构变迁→瓶颈/卡点映射→公开代理→证据桥→稀缺性经济学→双评分）
+  Investment OS v1.1.1 — Serenity/AI Botanic Picker 瓶颈挖掘框架（决定买什么：架构变迁→瓶颈/卡点映射→公开代理→证据桥→稀缺性经济学→双评分）
   × FrankTrading 市场结构择时框架（决定何时买、买多大：波动率 regime、相关性、gamma/vanna/charm、拥挤度、LETF 反身性）。
   用于分析任何股票、板块、主题或资产类别。
   触发：/investment-os、/serenity、「用 Serenity 框架分析」「瓶颈挖掘」「Investment OS」「bottom pick」。
@@ -9,7 +9,7 @@ description: >-
   AI-infrastructure bottlenecks, architecture shifts, or scarcity economics.
 ---
 
-# Investment OS Skill v1.1
+# Investment OS Skill v1.1.1
 
 ## Purpose
 Use this skill to analyze stocks, sectors, themes, or asset classes by combining two complementary frameworks:
@@ -364,6 +364,14 @@ Score "Price/rerating room" with three concrete instruments, not a loose "has it
 
 > Reference case (2026-06): Taiyo Yuden +506%/12m at 6.0x book (~2.6x its 2017-18 cycle-peak P/B) with consensus PT -65% — all three instruments flashed simultaneously while the narrative was still "the MLCC cycle is just starting." Samsung Electro-Mechanics' May 27-29 2026 parabola (2x in 10 sessions, +15% climax day) is the blow-off template.
 
+**A-share adaptation (instrument 2 substitute)**: sell-side coverage on A-shares is often sparse and stale, making the PT-gap instrument unreliable. Substitute a crowding dashboard:
+- Turnover-rate percentile vs the stock's own history (sustained >15-20% daily turnover = blow-off grade).
+- 龙虎榜 flow direction: institutions net-SELLING into a limit-up while hot-money desks buy = distribution in plain sight.
+- Company abnormal-fluctuation announcements and self-issued "非理性炒作" risk warnings — companies rarely talk down their own stock without reason.
+- Turnover/strength comparison vs the theme leader (laggards limit-up after leaders stall = late-cycle rotation).
+
+> Reference case (2026-06): Fenghua (000636) limit-up June 9 with institutions net-selling ¥280M against ¥810M hot-money buying, 22% turnover, and the company's own May 31 "irrational speculation" warning (self-flagged P/E ~200x vs industry 78x) — the PT instrument was silent (stale coverage), the A-share dashboard was screaming.
+
 ---
 
 ## C. Classification
@@ -558,6 +566,8 @@ Every Part III indicator must come from a real source or be marked **unknown**. 
 
 If an indicator is unknown, report the Market Structure Score as a **range** with the unknowns listed. A fabricated precise score is worse than no score.
 
+**Confidence ceiling rule**: if any CORE data block for the thesis (price/valuation history, the load-bearing evidence item, or the counterparty facts) is stale, fallback, estimated, or missing, then overall confidence and every score component that depends on it are **capped at MEDIUM**. A thesis built on degraded data may be acted on small — never with high conviction. (Pattern adopted from daily_stock_analysis's analysis-context-pack guardrail: degraded core data → `confidence_level` must not be high.)
+
 ---
 
 # Part IV — Combined Investment OS Workflow
@@ -719,6 +729,7 @@ Then overlay market structure: volatility regime, correlation, gamma/vanna/charm
 13. For cyclical/commodity-adjacent names, P/B vs the company's own prior-cycle peak is the cycle clock; above prior peak, you are buying a wave that already broke.
 14. Never fabricate market-structure readings; an honest "unknown" beats a confident hallucination.
 15. The purest proxy you cannot execute is worth zero; always score the best accessible expression.
+16. Degraded core data caps confidence at medium — act small on imperfect data, never act big on it.
 
 ---
 
@@ -729,6 +740,9 @@ Then overlay market structure: volatility regime, correlation, gamma/vanna/charm
 - **GitHub origin**: `youmadefox-spec/ai-botanic-picker-serenity-skill` (v0, Serenity-only public release).
 
 ## Changelog
+- **v1.1.1 (2026-06-12)** — two field-tested refinements:
+  - **A-share adaptation** of the Move-Already-Happened check: when sell-side PT coverage is sparse/stale (typical for A-shares), substitute a crowding dashboard — turnover percentile, 龙虎榜 institutional-vs-hot-money direction, company self-issued speculation warnings, theme-leader strength comparison (case: Fenghua 000636, June 9 2026 — found during the v1.1 smoke test on Sinocera 300285).
+  - **Confidence ceiling rule** in the Part III data contract: degraded core data (stale/fallback/estimated/missing) caps overall confidence and dependent score components at MEDIUM (pattern adopted from the MIT-licensed daily_stock_analysis project's context-pack guardrail). Quick Rule 16 added.
 - **v1.1 (2026-06-12)** — maintained by Claude (Fable), changes derived from live cases in the 2026-06 research week:
   - Added Part II-D **Hard Gates** (financing dependence / counterparty & backlog quality / execution accessibility) — gates run before scores and cap classifications (cases: NVTS, ORCL, CIFR vs thin-intermediary leases, TYOYY ADR illiquidity).
   - Added Part II-E **Valuation Method Rule** for cyclicals: P/B vs own prior-cycle peak first; the P/B→P/E switch is the re-rating event (case: Murata/Taiyo Yuden at ~2.5x their 2017-18 peak P/B).
