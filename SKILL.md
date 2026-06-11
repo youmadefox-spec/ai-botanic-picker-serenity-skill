@@ -1,435 +1,740 @@
 ---
-name: ai-botanic-picker-serenity
-description: Use when discovering, analyzing, or ranking public-market equities that may benefit from AI infrastructure bottlenecks before the market fully prices them in. Guides Serenity-style research by mapping AI demand shocks to architecture shifts, physical bottlenecks, supply-chain chokepoints, public equity proxies, evidence stages, scoring, and entry attractiveness.
+name: investment-os
+description: >-
+  Investment OS v1.1 — Serenity/AI Botanic Picker 瓶颈挖掘框架（决定买什么：架构变迁→瓶颈/卡点映射→公开代理→证据桥→稀缺性经济学→双评分）
+  × FrankTrading 市场结构择时框架（决定何时买、买多大：波动率 regime、相关性、gamma/vanna/charm、拥挤度、LETF 反身性）。
+  用于分析任何股票、板块、主题或资产类别。
+  触发：/investment-os、/serenity、「用 Serenity 框架分析」「瓶颈挖掘」「Investment OS」「bottom pick」。
+  Use when discovering, analyzing, ranking, or timing public-market equities exposed to
+  AI-infrastructure bottlenecks, architecture shifts, or scarcity economics.
 ---
 
-# AI Botanic Picker / Serenity-Style Stock Discovery Skill
+# Investment OS Skill v1.1
 
 ## Purpose
-Use this skill to discover, analyze, and rank public-market stocks that may benefit from AI infrastructure bottlenecks before the market fully prices them in.
+Use this skill to analyze stocks, sectors, themes, or asset classes by combining two complementary frameworks:
 
-This framework is inspired by Serenity-style research: do not start from popular AI tickers. Start from the physical architecture of AI systems, identify bottlenecks, then map those bottlenecks to the purest, least-understood public equity proxies.
+1. **Serenity / AI Botanic Picker Framework** — decides *what to buy or research* by identifying misunderstood bottleneck assets created by AI infrastructure, architecture shifts, supply-chain constraints, and scarcity economics.
+2. **FrankTrading / Regime-Switching Risk Framework** — decides *when and how aggressively to buy* by analyzing market structure, positioning, volatility regime, gamma/vanna/charm flows, crowded trades, leveraged ETF reflexivity, and left-tail liquidity risk.
+
+Short version:
+
+> Serenity tells us **what is structurally mispriced**.  
+> Frank tells us **whether the market structure allows us to own it now**.
 
 ---
 
-## Core Principle
+# Part I — Serenity / AI Botanic Picker Framework
 
-Do not ask: “Is this an AI stock?”
+## Core Philosophy
+Do not start from tickers. Start from reality, architecture, and constraints.
 
-Ask:
+The strongest opportunities often come from assets that are not yet obvious AI winners, but become critical because AI scale changes the physical architecture of computing, networking, memory, power, manufacturing, or automation.
 
-1. What architecture is changing?
-2. What physical bottleneck does that create?
-3. Which supplier controls the scarce node?
-4. Is there a public equity proxy?
-5. Has the market already fully priced it?
+The goal is to find:
 
-Core chain:
+> Small or mid-sized public proxies that control, enable, or are exposed to a scarce physical bottleneck before consensus models fully reflect it.
+
+---
+
+## Serenity Discovery Chain
 
 ```text
-Demand Shock
+Reality Observation
+→ Hypothesis Formation
+→ Demand / Cost Shock
 → Architecture Shift
-→ Physical Bottleneck / Chokepoint
-→ Pure Public Proxy
-→ Evidence Bridge
-→ Ramp Timing Gap
+→ Bottleneck / Chokepoint Mapping
+→ Public Proxy Discovery
+→ Evidence Accumulation
+→ Scarcity Economics
+→ Market Recognition Gap
 → Re-rating
 ```
 
 ---
 
-## Definitions
+## 1. Reality Observation Layer
+Look for signals before they appear in financial models.
 
-### Demand Shock
-A large, durable demand wave that changes system requirements.
+Sources:
+- Developer behavior
+- YouTube tutorials
+- GitHub projects
+- Reddit / X / Discord discussions
+- Small business usage
+- Founder/customer anecdotes
+- Supply-chain gossip
+- Government documents
+- Technical papers
+- Procurement behavior
+- Community experimentation
 
-Examples:
-- Hyperscaler AI capex
-- HBM demand
-- CPO / 1.6T / 3.2T optical interconnect
-- 800VDC AI data center power architecture
-- Optical memory fabric
-- Humanoid robotics
-- AI-RAN
-- Data center power and cooling
+Key question:
 
-### Architecture Shift
-A structural change in how systems are built.
-
-Examples:
-- Pluggable optics → CPO / optical I/O
-- Copper interconnect → optical fabric
-- 48V / 54V power → 800VDC / HVDC
-- HBM3E → HBM4 / hybrid bonding
-- Local HBM-only memory → optically attached disaggregated memory pools
-- Traditional PCB → high-speed low-loss PCB / glass substrate / advanced packaging
-
-### Bottleneck
-A current or near-term shortage that can constrain the industry.
+> What are real users, engineers, builders, hyperscalers, or governments starting to do that consensus models have not recognized yet?
 
 Examples:
-- HBM
-- High-end MLCC
-- InP substrate
-- Advanced packaging capacity
-- Transformers / switchgear
-- High-end optical engines
-
-### Chokepoint
-A structural node that may not be currently short but becomes hard to bypass once the architecture scales.
-
-Examples:
-- CW lasers for silicon photonics
-- Photonic foundry capacity
-- Wafer-level burn-in for AI ASICs
-- High-voltage analog foundry
-- TLVR inductors
-- CPO test / inspection
-
-### Bridge Asset
-A supplier that does not own the deepest bottleneck but controls access, manufacturing, qualification, or integration.
-
-Examples:
-- OSATs
-- Module assemblers
-- Specialty foundries
-- ODM/JDM manufacturing partners
-- Test and inspection platforms
+- Raspberry Pi / Mac Mini suddenly used for AI orchestration.
+- Builders using local AI hardware to avoid cloud inference costs.
+- AI server power causing MLCC, TLVR, or transformer constraints.
+- Hyperscalers moving from copper to optical fabric.
 
 ---
 
-## Research Workflow
+## 2. Hypothesis Formation Layer
+Turn unstructured observations into a high-conviction but falsifiable hypothesis.
 
-Use `references/evidence-checklist.md` when the task requires a stricter evidence audit, especially for A-shares, small caps, supplier claims, or crowded AI narratives.
+A strong hypothesis should be phrased like:
 
-Use `scripts/score_candidate.py` when the user provides dimension scores and wants a quick Industrial Bottleneck Score, classification, and entry-score adjustment. Do not let the script replace evidence quality judgment.
+> If [architecture or behavior shift] accelerates, then [previously overlooked component / material / equipment / supplier] becomes structurally more valuable.
 
-### Step 1 — Identify the Demand Shock
-State the demand shock clearly. Do not proceed until it is specific.
+Examples:
+- If AI inference cost explodes, then local/edge inference hardware becomes a new demand vector.
+- If CPO becomes necessary, then laser sources, InP substrates, photonic foundries, and optical test equipment become chokepoints.
+- If AI racks move toward 800VDC, then high-voltage power semis, TLVR inductors, MLCCs, and power-system components re-rate.
+- If HBM becomes too expensive for memory capacity, then NAND/HBF, memory controllers, and optical memory fabric become strategic.
 
-Bad:
-> AI is growing.
+---
 
-Good:
-> NVIDIA GB200/B300 rack power density is rising, forcing new power delivery architecture and increasing demand for TLVR inductors, high-end MLCCs, and high-efficiency power semiconductors.
+## 3. Demand Shock / Cost Shock
+Identify whether the opportunity is driven by demand growth or cost pressure.
 
-### Step 2 — Identify the Architecture Shift
-Explain what changed in the system.
+### Demand Shock
+Examples:
+- AI capex
+- HBM demand
+- CPO / 1.6T / 3.2T optical interconnect
+- 800VDC rack power
+- humanoid robots
+- AI-RAN
+- sovereign AI
 
-Use this format:
+### Cost Shock
+Examples:
+- Token costs becoming unsustainable
+- HBM / DRAM becoming too expensive
+- Power costs rising
+- Cooling constraints
+- Inference economics deteriorating
+
+Cost shock often creates new bottlenecks by forcing architecture optimization.
+
+---
+
+## 4. Architecture Shift
+This is the most important layer.
+
+Do not ask only whether demand grows. Ask whether the system architecture changes.
+
+Examples:
+
+| Old Architecture | New Architecture | New Bottlenecks |
+|---|---|---|
+| Pluggable optics | CPO / optical I/O | lasers, InP, FAU, photonic packaging, testing |
+| 54V power | 800VDC rack power | GaN/SiC, TLVR, MLCC, transformers, protection ICs |
+| HBM-only near memory | memory hierarchy / optical memory fabric | HBF/NAND, controllers, optical fabric, memory IP |
+| Organic substrate | glass substrate / advanced packaging | glass processing, inspection, materials, LDI |
+| Central cloud inference | edge/local AI inference | AI PC, edge SoC, local memory/storage |
+| Traditional automation | humanoid / physical AI | sensors, actuators, local compute, power systems |
+
+Key question:
+
+> What changes from optional to mandatory because the architecture changes?
+
+---
+
+## 5. Bottleneck / Chokepoint Mapping
+Map at least three layers upstream.
+
+Example: CPO
 
 ```text
-Old architecture:
-New architecture:
-Why the old architecture fails:
-What new physical requirement appears:
-```
-
-### Step 3 — Map the Supply Chain Three Layers Upstream
-Always map at least three layers upstream.
-
-Example for CPO:
-
-```text
-AI cluster
-→ CPO optical engine
-→ laser source
-→ InP / GaAs / SOI substrate
+CPO system
+→ optical engine
+→ laser source / modulator / photodiode
+→ InP / SOI / SiN substrate
 → epitaxy / foundry / packaging / test
 ```
 
-Example for AI power:
+Example: AI rack power
 
 ```text
 AI rack
-→ power shelf / VRM
-→ TLVR / MLCC / SiC / GaN
-→ magnetic materials / ceramic powders / high-voltage foundry
-→ equipment / test / reliability
+→ power shelf / 800VDC distribution
+→ SiC/GaN / power module
+→ gate driver / TLVR / MLCC / magnetics
+→ materials / equipment / test
 ```
 
-### Step 4 — Identify Public Equity Proxies
-For each bottleneck or chokepoint, find public companies globally.
-
-Prefer:
-- Small or mid-cap
-- High exposure purity
-- Market still uses old label
-- Evidence exists but revenue not fully reflected
-- Capacity expansion or qualification underway
-
-Avoid:
-- Pure concept stocks with no evidence
-- Already 10x winners unless analyzing for tracking only
-- Companies relying heavily on dilution, ATM, convertible financing, or vague “AI ecosystem” claims
-
-### Step 5 — Build the Evidence Bridge
-Require evidence. Never rely on narrative only.
-
-Strong evidence includes:
-- Customer qualification
-- Small-batch shipments
-- Design wins
-- Purchase orders
-- Backlog
-- Capex expansion
-- Government subsidies
-- Earnings call confirmation
-- Supplier list appearance
-- Product teardown
-- Production line utilization
-- Lead time extension
-- Price hikes
-- Analyst or industry channel confirmation
-
-Classify evidence stage:
+Example: MLCC
 
 ```text
-0 = pure concept
-1 = R&D / demo
-2 = qualification
-3 = small-batch shipment
-4 = production ramp
-5 = revenue already visible
+AI server / EV / humanoid
+→ high-end MLCC demand
+→ MLCC producers
+→ barium titanate / ceramic powder / nickel / silver / slurry
+→ MLCC production equipment / inspection / sintering
 ```
 
-Best Serenity-style window is usually stage 2–4.
+---
 
-### Step 6 — Evaluate Timing Gap
-The ideal opportunity is:
+## 6. Bottleneck vs Chokepoint vs Bridge Asset
 
-```text
-Evidence exists
-Revenue not fully visible
-Market has not modeled it
-Stock has not fully re-rated
-```
-
-Avoid chasing after:
-- Revenue fully reflected
-- Sell-side already upgraded heavily
-- Stock has already 5x–10x without new evidence
-- Retail narrative becomes too crowded
-
-### Step 7 — Check Old Label vs New Label
-Identify whether the company is still valued under an outdated label.
+### Bottleneck
+Currently constraining supply or creating long lead times.
 
 Examples:
-- “LED company” → SiC/GaN + optical AI platform
-- “Consumer electronics inductor company” → AI power integrity / TLVR supplier
-- “European auto/industrial foundry” → 800V + SiC/GaN + photonics foundry
-- “Gaming hardware brand” → memory shortage spillover trade
+- HBM
+- high-end MLCC
+- transformers
+- specific optical components
 
-The best opportunities often come from label migration.
+### Chokepoint
+Not necessarily constrained today, but structurally hard to replace once the architecture scales.
+
+Examples:
+- InP substrate
+- silicon photonics foundry
+- optical memory fabric
+- TLVR inductors
+- CPO inspection
+
+### Bridge Asset
+Controls integration, allocation, or customer access between layers.
+
+Examples:
+- ODM / EMS / OSAT
+- advanced packaging houses
+- photonic module assemblers
+- protocol/controller vendors
 
 ---
 
-## Scoring Model: 100 Points
+## 7. Public Proxy Discovery
+Look for the cleanest public expression of the bottleneck.
 
-Score each candidate with the following rubric.
+Preference order:
+1. Pure-play small/mid-cap bottleneck owner
+2. Under-recognized supplier with old label mismatch
+3. Upstream material/equipment supplier
+4. Foundry/platform that enables multiple winners
+5. Large-cap quality compounder
+6. Theme ETF or basket
 
-| Dimension | Weight | Question |
+Serenity-style candidates usually have:
+- Small or mid-sized market cap
+- High exposure purity
+- Old label mismatch
+- Evidence appearing before revenue recognition
+- Low consensus coverage
+- Customer or government validation
+- Scarcity or allocation dynamics
+
+Avoid:
+- Companies already up 10x with consensus fully aware
+- Fake AI linkage
+- Pure narrative with no evidence bridge
+- Large dilution / ATM risk
+- Companies where the bottleneck can be easily bypassed
+
+---
+
+## 8. Evidence Accumulation / Bayesian Update
+Do not require 100% proof before forming a view. Treat each piece of evidence as a probability update.
+
+Evidence types:
+- Customer qualification
+- Design win
+- Purchase order
+- Backlog
+- Capex expansion
+- Lead time extension
+- ASP increases
+- Government funding / CHIPS Act / EU Chips Act
+- Technical roadmap references
+- Partner lists
+- Supply-chain documents
+- Patent / process documentation
+- Earnings call language changes
+- Hiring patterns
+- Online adoption signals
+
+Bayesian staging:
+
+| Probability | Action |
+|---:|---|
+| 20–30% | Research / watchlist |
+| 30–50% | Small tracking position |
+| 50–70% | Build alpha position |
+| 70–85% | Core alpha position |
+| 85%+ | Consensus may be near; assess crowding |
+
+---
+
+## 9. Scarcity Economics
+When a component is scarce, traditional TAM modeling can be misleading.
+
+Ask:
+
+> If this asset controls a scarce allocation point, what would hyperscalers, governments, or strategic customers pay to secure it?
+
+Do not rely only on static TAM estimates if:
+- Supply is structurally constrained
+- Customers cannot easily substitute
+- Downstream failure cost is massive
+- Time-to-capacity is long
+- Geopolitical security matters
+- The asset controls allocation into a supercycle
+
+Examples:
+- InP substrates for photonics
+- HBM allocation
+- high-end MLCC capacity
+- 800V power infrastructure
+- photonic fabric supply chain
+
+---
+
+## 10. Old Label → New Label Re-rating
+Identify market label mismatch.
+
+Examples:
+- “LED company” → SiC/GaN + optical AI infrastructure platform
+- “consumer inductor company” → AI power integrity / TLVR supplier
+- “European auto foundry” → 800V + SiC/GaN + photonics foundry
+- “gaming hardware company” → memory shortage spillover beneficiary
+- “chemical company” → MLCC upstream material proxy
+
+Key question:
+
+> Is the market still valuing the company based on its old business label while a new architecture-driven label is emerging?
+
+---
+
+# Part II — Serenity Scoring Model
+
+## A. Industrial Bottleneck Score — 100 points
+
+| Factor | Weight | Question |
 |---|---:|---|
-| Why Now | 20 | Is there a clear demand shock and architecture shift now? |
-| Failure-Cost Jump | 20 | Does failure of this component now create much higher downstream cost? |
-| Mandatory Adoption | 15 | Is this component/process required for the new architecture? |
-| Supplier Scarcity | 15 | Is supply constrained by technology, certification, capacity, IP, or know-how? |
-| Financial Validation | 15 | Is there evidence through orders, capex, revenue, margin, price, or lead time? |
-| Recurring / Repeat Revenue | 10 | Is there repeat demand, consumables, replacement, or volume scaling? |
-| Mispricing / Old Label | 5 | Is the market still using the wrong label or underestimating the new exposure? |
-| Total | 100 |  |
+| Why Now / architecture shift | 20 | Why does this matter now? |
+| Failure-cost jump | 20 | Does failure now create much larger downstream cost? |
+| Mandatory adoption | 15 | Does the new architecture require this component? |
+| Supplier scarcity | 15 | Is supply hard to expand or replace? |
+| Financial validation | 15 | Are orders, pricing, margins, or capex confirming it? |
+| Recurring / repeat revenue | 10 | Does demand compound with installed base or volume? |
+| Mispricing / old label mismatch | 5 | Is the market still using the wrong label? |
 
-### Classification
-
-| Score | Classification |
-|---:|---|
-| 85–100 | Core Botanic Candidate |
-| 75–85 | High-priority research candidate |
-| 65–75 | Valid theme candidate, needs more evidence |
-| 50–65 | Weak or indirect exposure |
-| <50 | Avoid / concept only |
+Interpretation:
+- 85–100: Core bottleneck candidate
+- 75–85: High-priority research / alpha candidate
+- 65–75: Interesting but needs more evidence
+- 50–65: Thematic exposure, not a true bottleneck
+- <50: Weak or generic AI concept
 
 ---
 
-## Entry Score Adjustment
+## B. Serenity Entry Score — 100 points
+This adjusts for timing, crowding, and current risk-reward.
 
-The framework score is not the same as buying priority.
+| Factor | Weight | Question |
+|---|---:|---|
+| Evidence-before-revenue window | 20 | Is the thesis before consensus revenue recognition? |
+| Market under-recognition | 20 | Is the market still skeptical or unaware? |
+| Price/rerating room | 20 | Run the Move-Already-Happened check (below) |
+| Catalyst visibility | 15 | Are there near-term events that can validate it? |
+| Balance sheet / dilution risk | 10 | Is dilution manageable? |
+| Positioning/crowding | 10 | Is the trade not yet overly crowded? |
+| Downside/falsifiability | 5 | Is the thesis falsifiable with clear stop conditions? |
 
-Adjust for:
-- 12-month stock price increase
-- Valuation expansion
-- Crowding
-- Recent social media hype
-- Dilution risk
-- Event risk
+Interpretation:
+- 85–100: Prime Serenity-style entry
+- 75–85: Good alpha entry, size gradually
+- 65–75: Watchlist or small starter only
+- 50–65: Winner tracking / wait for pullback
+- <50: Too crowded, too late, or too weak
 
-### Re-rating Penalty
+### Move-Already-Happened Check
+Score "Price/rerating room" with three concrete instruments, not a loose "has it gone 5–10x?" glance:
 
-| 12-month gain | Treatment |
-|---:|---|
-| <50% | Early-stage candidate possible |
-| 50–150% | Still investable if evidence is strengthening |
-| 150–300% | Need strong new validation |
-| 300–800% | Usually tracking only or tactical pullback buy |
-| >800% | No longer early discovery; treat as winner tracking |
+1. **Own-history valuation**: current multiple (P/B for cyclicals, P/E or EV/S otherwise) vs the company's **own prior-cycle PEAK**. Above prior peak = the move already happened, regardless of how the chart looks.
+2. **Sell-side gap**: consensus price target vs market price. PT meaningfully **below** price = the market has out-run underwritable fundamentals (crowding tell). PT far above price = either opportunity or stale coverage — determine which before crediting it.
+3. **Blow-off pattern**: expanding daily ranges + volume climax + price extending far above the 5/21-day MA. Buying into this pattern = providing exit liquidity to earlier entrants.
 
-Use two final scores:
-
-1. **Industrial Bottleneck Score** — quality of the thesis.
-2. **Current Entry Score** — attractiveness today after valuation/crowding.
+> Reference case (2026-06): Taiyo Yuden +506%/12m at 6.0x book (~2.6x its 2017-18 cycle-peak P/B) with consensus PT -65% — all three instruments flashed simultaneously while the narrative was still "the MLCC cycle is just starting." Samsung Electro-Mechanics' May 27-29 2026 parabola (2x in 10 sessions, +15% climax day) is the blow-off template.
 
 ---
 
-## Output Template
+## C. Classification
 
-When analyzing a stock or theme, output in this structure:
+| Type | Description | Positioning |
+|---|---|---|
+| Core | High certainty, lower beta, long-term infrastructure winner | Larger, slower accumulation |
+| Alpha | High bottleneck score + good entry score | Main active position |
+| Lottery | High optionality, weak validation | Small position only |
+| Winner tracking | Great company but already fully recognized | Wait for pullback or new catalyst |
+| Avoid | Weak evidence or fake linkage | No position |
 
-```markdown
-# [Company / Theme] — AI Botanic Picker Analysis
+---
 
-## 1. One-line thesis
-[Concise thesis]
+## D. Hard Gates — run BEFORE scoring; any failure caps or vetoes the idea
 
-## 2. Demand Shock
-[What changed?]
+Scores rank ideas. Gates disqualify them. A high score never overrides a failed gate.
 
-## 3. Architecture Shift
-Old architecture:
-New architecture:
-Why now:
+### Gate 1 — Financing Dependence (the cash-flow filter)
+Classify every candidate:
+- **LOW**: net cash or trivial debt, FCF positive, no dilution history.
+- **MED**: manageable leverage or project-level debt against contracted revenue; occasional, purposeful raises.
+- **HIGH**: serial ATM/convertible issuer; negative FCF with no dated inflection; must keep raising capital to execute; sells equity into every price spike.
 
-## 4. Supply Chain Position
-[Map where the company sits]
+**Rule: financing dependence = HIGH → classification is capped at Lottery, regardless of Industrial Bottleneck Score.** A perfect bottleneck owned by a serial diluter is the market's trade, not yours.
 
-## 5. Bottleneck / Chokepoint Assessment
-[Is it truly scarce?]
+> Reference cases (2026-06): NVTS scored high on 800VDC mandatory adoption yet was a serial ATM issuer (raised $122M into the NVIDIA-news spike) with consensus PT 29% below price. ORCL posted record RPO yet fell 14% in two sessions because the funding line (-$23.7B FCF, $40B raise incl. $20B ATM) overrode the demand line.
+
+### Gate 2 — Counterparty / Backlog Quality
+A contract is only as good as the entity guaranteeing it. For any backlog/RPO/LTA-based thesis:
+1. **Who exactly guarantees payment** — an investment-grade parent, or a thinly capitalized intermediary?
+2. **Circularity check**: can the payer fund its own commitments without raising money? If your customer must finance to pay you, you inherit its credit risk.
+3. **Contract hardness**: take-or-pay / guaranteed rent vs capacity reservation vs non-binding MOU/LOI — never let the market cap of the story exceed the hardness of the paper.
+
+> Reference cases (2026-06): CIFR's Amazon-parent rent guarantee priced very differently from a thin-intermediary lease with a partial backstop; Oracle's $638B RPO traded at a discount because >50% depended on a customer (OpenAI) that itself must raise to pay.
+
+### Gate 3 — Execution / Accessibility
+Confirm the trade is executable for THIS investor before scoring:
+- Listing access (e.g., a Europe-based account cannot buy KRX or Taiwan-local listings).
+- ADR/GDR liquidity: average daily dollar volume vs intended position size — if the position would be a large multiple of daily ADR volume, it is untradeable in practice.
+- A-share board permissions (ChiNext/STAR access restrictions via Connect channels).
+
+**Rule: the purest proxy you cannot execute is worth zero. Score the best accessible expression instead.**
+
+> Reference case (2026-06): Taiyo Yuden was the purest high-end MLCC leverage, but its ADR traded ~30 shares/day; the executable expressions were TDK/Murata ADRs and the A-share supply chain.
+
+---
+
+## E. Valuation Method Rule — cyclical / commodity-adjacent names
+
+For passives (MLCC), memory, silicon wafers, and other spec-commodity-adjacent assets:
+
+1. **Value on P/B vs the company's own prior-cycle peak P/B first.** The market prices these cycles on book value until it believes the cycle is durable; only then does it switch to P/E.
+2. **The P/B→P/E switch is itself the re-rating event.** If current P/B already exceeds the prior cycle peak, the switch has been pre-paid — fresh money is buying late-wave prices.
+3. Track current P/B's percentile within the company's own 10-year history; >95th percentile = the P/B phase is complete, and the thesis must stand on delivered EPS from here.
+
+> Reference case (2026-06): Murata and Taiyo Yuden at ~6.0x book vs ~2.2–2.5x at their 2017-18 cycle peaks — the entire P/B re-rating happened in 10 weeks, sell-side targets sat 14–65% below market, and the EPS-delivery wave was still ahead. The framework-correct fresh-money expressions were the names still below their own prior P/B extremes (e.g., the powder supplier billing the oligopoly), not the leaders.
+
+---
+
+# Part III — FrankTrading / Regime-Switching Risk Framework
+
+## Core Philosophy
+Even the right stock can be a bad buy if market structure is hostile.
+
+Serenity answers:
+
+> What is structurally mispriced?
+
+Frank answers:
+
+> Is the market regime supportive or fragile right now?
+
+---
+
+## 1. Regime Classification
+
+### Regime 1 — Trend Continuation / Supportive Flows
+Characteristics:
+- High implied volatility but low realized volatility
+- Smooth one-way trend
+- Dealers buy dips through vanna/charm effects
+- Leveraged ETFs rebalance in direction of trend
+- Momentum and crowded longs keep working
+- Short gamma may suppress volatility during one-way moves
+
+Behavior:
+- Buy dips in leaders
+- Add to confirmed winners
+- Let winners run
+- Avoid over-hedging too early
+
+### Regime 2 — Reversal / Crash / Liquidity Cascade
+Characteristics:
+- Realized volatility spikes
+- VIXEQ or equity vol rises sharply
+- Correlation jumps
+- Dealers flip from supportive to forced selling
+- Leveraged ETF rebalancing creates end-of-day pressure
+- Crowded pair trades unwind
+- Liquidity gaps appear
+
+Behavior:
+- Reduce gross exposure
+- Avoid catching falling knives
+- Favor cash, hedges, or only strongest assets
+- Wait for volatility compression and flow stabilization
+
+---
+
+## 2. Key Market Structure Indicators
+
+### VIXEQ vs VIX Dispersion
+Question:
+- Is index volatility hiding single-stock stress?
+- Are individual equities much more volatile than the index suggests?
+
+Interpretation:
+- High dispersion with low index vol can hide fragility.
+- Broad correlation spike is more dangerous than isolated volatility.
+
+### COR1M / Implied Correlation
+Question:
+- Are correlations rising across the market?
+
+Interpretation:
+- Low correlation supports stock picking.
+- Rising correlation means macro/liquidity dominates fundamentals.
+
+### Gamma / HVL / Dealer Positioning
+Question:
+- Is the market above or below key gamma levels?
+- Are dealers likely stabilizing or amplifying moves?
+
+Interpretation:
+- Above high gamma zones: dips may be absorbed.
+- Below key gamma/HVL levels: moves can accelerate.
+
+### Vanna / Charm / IV Crush
+Question:
+- Are option flows likely to create dealer buying or selling?
+
+Interpretation:
+- In calm uptrends, declining IV can force dealer buying.
+- In reversal regimes, IV spikes can create forced selling.
+
+### LETF Reflexivity
+Question:
+- Are leveraged ETFs forced to buy or sell into the close?
+
+Interpretation:
+- Uptrends create end-of-day buying.
+- Downtrends create forced selling and left-tail pressure.
+
+### Crowded Trades
+Watch for:
+- AI semis crowded longs
+- Memory crowded longs
+- Optical/CPO crowded longs
+- Long/short factor books
+- Levered retail baskets
+- Single-country or single-stock leveraged ETFs
+
+---
+
+## 3. Risk Radar Checklist
+
+Before buying a candidate, answer:
+
+1. Is the stock/theme in a crowded momentum phase?
+2. Is the index regime supportive or fragile?
+3. Is realized volatility rising faster than implied?
+4. Are correlations rising?
+5. Is the stock near key support or after a parabolic move?
+6. Are leveraged ETF or options flows likely to amplify downside?
+7. Is the catalyst ahead or already priced?
+8. Is this a first entry, add, hold, or reduce decision?
+
+---
+
+## 4. Data Contract (anti-hallucination rule)
+
+Every Part III indicator must come from a real source or be marked **unknown**. Never fabricate regime readings.
+
+| Indicator | Primary source | Fallback |
+|---|---|---|
+| Gamma levels / HVL / dealer positioning | Your own gamma/dealer-positioning data source (local levels database or radar) | Published dealer-positioning levels (SpotGamma/Menthor-style); else mark unknown |
+| VIX / VIXEQ / realized vol | CBOE / public quote sources | mark unknown |
+| COR1M / implied correlation | CBOE published indices | mark unknown |
+| Crowding | 13F changes, short interest, sell-side PT-vs-price gap, turnover & 龙虎榜 (A-shares), leverage anecdotes | qualitative, labeled as such |
+| LETF reflexivity | issuer AUM + daily rebalance estimates | mark unknown |
+
+If an indicator is unknown, report the Market Structure Score as a **range** with the unknowns listed. A fabricated precise score is worse than no score.
+
+---
+
+# Part IV — Combined Investment OS Workflow
+
+## Step 1 — Identify Theme
+Define the demand/cost shock and architecture shift.
+
+Output:
+- Theme name
+- Why now
+- Architecture change
+- Time horizon
+
+## Step 2 — Map Bottleneck Stack
+Map at least three layers upstream.
+
+Output:
+- End demand
+- System layer
+- Component layer
+- Material/equipment layer
+- Public proxies
+
+## Step 3 — Score Candidates
+For each ticker:
+- Industrial Bottleneck Score
+- Serenity Entry Score
+- Key evidence
+- Key risks
+- Classification
+
+## Step 4 — Market Structure Overlay
+Determine regime:
+- Regime 1 supportive trend
+- Regime 2 reversal/crash
+- Transition / uncertain
+
+Score market structure:
+
+| Score | Meaning |
+|---:|---|
+| 80–100 | Supportive; add risk |
+| 60–80 | Selective; buy high-conviction dips |
+| 40–60 | Neutral; size small |
+| 20–40 | Fragile; wait or hedge |
+| <20 | Crash/liquidity risk; avoid new risk |
+
+## Step 5 — Position Decision
+Combine:
+
+```text
+Final Action = Industrial Quality × Entry Score × Market Regime × Positioning Risk
+```
+
+Examples:
+- High industrial score + high entry score + supportive market → Buy / add
+- High industrial score + low entry score + supportive market → Track / wait for pullback
+- High industrial score + high entry score + hostile market → Starter only / staged entry
+- Low industrial score + high momentum → Avoid unless tactical trade
+
+---
+
+# Part V — Output Template
+
+When using this skill, produce the following structure:
+
+## 1. Executive View
+- One-sentence thesis
+- Classification: Core / Alpha / Lottery / Winner Tracking / Avoid
+- Final action: Buy / small starter / wait / avoid / reduce
+
+## 2. Reality Observation
+- What non-consensus real-world signal triggered the idea?
+
+## 3. Hypothesis
+- What is the unstructured inference?
+
+## 4. Architecture Shift
+- What system change makes this matter?
+
+## 5. Bottleneck Map
+```text
+End demand
+→ system layer
+→ component layer
+→ material/equipment layer
+→ public proxy
+```
 
 ## 6. Evidence Bridge
-- Evidence 1:
-- Evidence 2:
-- Evidence 3:
-Evidence stage: [0–5]
+Grade every item: **[confirmed/确凿]** primary source or filing · **[strong/较强]** credible dated secondary source · **[rumor/传闻]** unverified — may inform curiosity, never load-bearing.
+- Confirmed evidence
+- Weak evidence
+- Missing evidence
+- Rumors explicitly excluded from the thesis
 
-## 7. Old Label → New Label
-Old label:
-New label:
+## 7. Scarcity Economics
+- Who controls allocation?
+- What happens if supply is short?
+- Is TAM understated by scarcity pricing?
 
-## 8. Scoring
-| Dimension | Score | Comment |
-|---|---:|---|
-| Why Now | /20 | |
-| Failure-Cost Jump | /20 | |
-| Mandatory Adoption | /15 | |
-| Supplier Scarcity | /15 | |
-| Financial Validation | /15 | |
-| Recurring Revenue | /10 | |
-| Mispricing | /5 | |
-| Total | /100 | |
+## 8. Scores
 
-## 9. Entry Score
-Industrial Bottleneck Score:
-Current Entry Score:
-Reason for gap:
+| Score Type | Score |
+|---|---:|
+| Industrial Bottleneck Score | /100 |
+| Serenity Entry Score | /100 |
+| Market Structure Score | /100 |
+| Overall Attractiveness | /100 |
 
-## 10. Catalysts
-- [Catalyst 1]
-- [Catalyst 2]
-- [Catalyst 3]
+## 9. Market Structure / Timing
+- Regime classification
+- Key risk indicators
+- Whether to buy now or wait
 
-## 11. Risks / Kill Switches
-- [Risk 1]
-- [Risk 2]
-- [Risk 3]
+## 10. Positioning
+- Suggested position type
+- Starter size
+- Add conditions
+- Reduce / stop conditions
 
-## 12. Verdict
-Core / Watchlist / Tactical / Avoid
+## 11. Falsification
+List what would prove the thesis wrong — as **dated, binary, checkable triggers** (a scoreboard), not vague conditions. Each trigger needs: the date or event, the threshold, and the action it forces.
+
+## 12. Gates & Data Reliability
+- Gate results: financing dependence (LOW/MED/HIGH), counterparty/backlog quality, execution/accessibility
+- Data reliability statement: which numbers were verified against primary sources, which are estimates/secondary, which market-structure indicators were unknown
+
+---
+
+# Part VI — Example Prompt for Other Agents
+
+Use this prompt to invoke the skill:
+
+```text
+Analyze [ticker/theme] using the Investment OS v1.1 framework, combining Serenity / AI Botanic Picker and FrankTrading / Regime-Switching risk analysis. Apply the Hard Gates (financing dependence, counterparty quality, execution access) before scoring, use the cyclical valuation rule (P/B vs prior-cycle peak) where applicable, and honor the Part III data contract (mark unknown indicators as unknown).
+
+Start from reality observations, form the unstructured hypothesis, identify the architecture shift, map at least three supply-chain layers upstream, determine bottleneck/chokepoint status, find public proxies, evaluate evidence, apply scarcity economics, and score the candidate using Industrial Bottleneck Score and Serenity Entry Score.
+
+Then overlay market structure: volatility regime, correlation, gamma/vanna/charm, crowded positioning, LETF reflexivity, and left-tail liquidity risk. Classify the setup as Core, Alpha, Lottery, Winner Tracking, or Avoid. Conclude with buy/wait/avoid, position sizing, add conditions, and falsification triggers.
 ```
 
 ---
 
-## Theme Mapping Examples
+# Part VII — Quick Rules
 
-### CPO / Optical I/O
-Supply chain:
-```text
-AI cluster → CPO engine → laser → InP / SOI → foundry → packaging → test
-```
-Candidate types:
-- Laser suppliers
-- InP / GaAs substrate companies
-- Silicon photonics foundries
-- CPO packaging / test companies
-- Optical module companies
-
-### AI Power Integrity
-Supply chain:
-```text
-AI GPU/rack → VRM / power shelf → TLVR / MLCC / SiC / GaN → magnetic/ceramic materials → equipment/test
-```
-Candidate types:
-- TLVR inductor suppliers
-- High-end MLCC suppliers
-- Ceramic powder / barium titanate suppliers
-- SiC/GaN devices and foundries
-- Power shelves / UPS / BBU / transformer suppliers
-
-### Optical Memory Fabric
-Supply chain:
-```text
-GPU/ASIC → optical I/O → photonic fabric → external memory pool → LPDDR/DDR/HBM → memory interface / test
-```
-Candidate types:
-- Photonic fabric companies
-- Silicon photonics foundries
-- Laser suppliers
-- InP / SOI substrate suppliers
-- Memory interface IP companies
-- Test / burn-in companies
-
-### Advanced Packaging / HBM
-Supply chain:
-```text
-AI ASIC/GPU → 2.5D/3D package → interposer/RDL/bumping → hybrid bonding → substrate/materials/test
-```
-Candidate types:
-- Advanced packaging foundries
-- Direct imaging / lithography equipment
-- EMC / underfill / filler materials
-- Inspection/test equipment
-- Substrate and CCL materials
+1. Do not start with tickers; start with architecture.
+2. Treat real-world usage signals as valid early evidence.
+3. Distinguish proof from probability updates.
+4. Scarcity can make TAM models wrong.
+5. Always separate industrial quality from entry quality.
+6. A great company after a 10x move may be a bad new entry.
+7. Do not ignore dilution, ATM, or financing risk.
+8. If the market regime is hostile, reduce sizing even for high-conviction names.
+9. Serenity finds what to buy; Frank determines when to buy.
+10. The best setup is: strong architecture shift, real bottleneck, weak consensus recognition, improving evidence, supportive market structure, and clear falsification.
+11. Financing dependence HIGH caps any idea at Lottery, no matter how good the bottleneck score is.
+12. A backlog is only as good as the entity guaranteeing it; if your customer must raise money to pay you, you own its credit risk.
+13. For cyclical/commodity-adjacent names, P/B vs the company's own prior-cycle peak is the cycle clock; above prior peak, you are buying a wave that already broke.
+14. Never fabricate market-structure readings; an honest "unknown" beats a confident hallucination.
+15. The purest proxy you cannot execute is worth zero; always score the best accessible expression.
 
 ---
 
-## Positioning Rules
+# Part VIII — Related Implementations & Changelog
 
-Suggested position types:
+## Related implementations
+- **Automated companion (example)**: a simple four-factor scorer over a KOL post corpus (`serenity-bottom-picks/v1`: bottom-language calls 40% / recency 25% / price proximity 20% / mention depth 15%). Such tools are corpus-limited and cover only the Evidence-Accumulation and Recognition-Gap layers — they do NOT implement hard gates, bottleneck scoring, or market structure. Treat their output as a **candidate feed into this skill**, never a substitute for it.
+- **GitHub origin**: `youmadefox-spec/ai-botanic-picker-serenity-skill` (v0, Serenity-only public release).
 
-### Core
-High score, high evidence, lower volatility.
-Examples: dominant foundries, equipment leaders, confirmed bottleneck suppliers.
-
-### Alpha
-Good evidence, still under-modeled, significant re-rating potential.
-Examples: specialty materials, TLVR, MLCC upstream, photonic foundry small/mid caps.
-
-### Lottery
-High upside, weak evidence, early stage, small position only.
-Examples: unproven photonics, future robotics components, optical memory fabric second-order suppliers.
-
-### Tracking Only
-Strong industry position but stock already massively re-rated or too crowded.
-
----
-
-## Critical Rules
-
-1. Never confuse a good company with a good entry.
-2. Never buy a narrative without evidence.
-3. Avoid one-line “NVIDIA supplier” claims unless verified by orders, qualification, or product teardown.
-4. A 10x stock can still be right but no longer a Serenity-style early opportunity.
-5. Government subsidies are evidence of strategic importance, not proof of shareholder returns.
-6. If a bottleneck is obvious to everyone, move one layer upstream.
-7. If the first-order winner has already re-rated, look for equipment and materials suppliers.
-8. Always separate Industrial Bottleneck Score from Current Entry Score.
-9. For A-shares, be stricter: many companies say “AI-related,” but only a few have real bottleneck exposure.
-10. Update the score when new evidence appears.
+## Changelog
+- **v1.1 (2026-06-12)** — maintained by Claude (Fable), changes derived from live cases in the 2026-06 research week:
+  - Added Part II-D **Hard Gates** (financing dependence / counterparty & backlog quality / execution accessibility) — gates run before scores and cap classifications (cases: NVTS, ORCL, CIFR vs thin-intermediary leases, TYOYY ADR illiquidity).
+  - Added Part II-E **Valuation Method Rule** for cyclicals: P/B vs own prior-cycle peak first; the P/B→P/E switch is the re-rating event (case: Murata/Taiyo Yuden at ~2.5x their 2017-18 peak P/B).
+  - Replaced the loose "has it gone 5–10x?" entry test with the three-instrument **Move-Already-Happened Check** (own-history valuation / sell-side gap / blow-off pattern; SEMCO May 2026 template).
+  - Added Part III-4 **Data Contract**: every market-structure indicator needs a real source or an explicit "unknown"; specify a real gamma/dealer-positioning source or mark unknown.
+  - Output template: evidence grading (confirmed/strong/rumor), falsification as dated binary scoreboard triggers, new section 12 (Gates & Data Reliability).
+  - Quick Rules 11–15.
+- **v1.0** — Added FrankTrading regime framework (Part III), Reality Observation + Hypothesis Formation layers, Cost Shock alongside Demand Shock, formalized 7-factor Entry Score, classification incl. Avoid.
+- **v0** — Initial Serenity-only release (GitHub, 7-step chain, single scoring model + entry adjustment).

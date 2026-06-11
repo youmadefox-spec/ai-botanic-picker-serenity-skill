@@ -14,6 +14,12 @@
 → 时间差和重估空间
 ```
 
+## 版本更新
+
+- **v1.1（2026-06）**：新增评分前置的硬门槛（融资依赖度封顶 / 交易对手与 backlog 质量 / 可达性与流动性）；周期股估值规则（先 PB 对自身前周期峰值，PB→PE 切换本身就是重估事件）；三件套"行情是否已走完"检查（自身历史估值 / 卖方目标价缺口 / blow-off 形态）；Part III 数据契约（每个市场结构指标必须有真实来源，否则标 unknown，禁止编造）；证据三级分类（确凿/较强/传闻）与带日期的可证伪记分牌；Quick Rules 11–15。全部修订源自真实交易周的实战案例。
+- **v1.0**：加入 FrankTrading 市场结构择时框架（何时买、买多大）、现实观察层与假设形成层、成本冲击（与需求冲击并列）、正式化的 7 因子 Entry Score。
+- **v0**：纯 Serenity 单框架初版。
+
 ## 它适合做什么
 
 - 分析一个股票是不是真的受益于 AI 基础设施。
@@ -41,7 +47,7 @@
 打开终端，复制下面这条命令：
 
 ```bash
-git clone https://github.com/youmadefox-spec/ai-botanic-picker-serenity-skill.git ~/.codex/skills/ai-botanic-picker-serenity
+git clone https://github.com/youmadefox-spec/investment-os-skill.git ~/.codex/skills/investment-os
 ```
 
 然后重启 Codex。
@@ -49,13 +55,13 @@ git clone https://github.com/youmadefox-spec/ai-botanic-picker-serenity-skill.gi
 重启后，你可以这样用：
 
 ```text
-Use $ai-botanic-picker-serenity to analyze this stock as an AI infrastructure bottleneck candidate.
+Use $investment-os to analyze this stock as an AI infrastructure bottleneck candidate.
 ```
 
 也可以直接说中文：
 
 ```text
-使用 $ai-botanic-picker-serenity 帮我分析这家公司是不是 AI 基础设施瓶颈标的。
+使用 $investment-os 帮我分析这家公司是不是 AI 基础设施瓶颈标的。
 ```
 
 ### 方法二：安装到 Claude Code
@@ -63,7 +69,7 @@ Use $ai-botanic-picker-serenity to analyze this stock as an AI infrastructure bo
 打开终端，复制下面这条命令：
 
 ```bash
-git clone https://github.com/youmadefox-spec/ai-botanic-picker-serenity-skill.git ~/.claude/skills/ai-botanic-picker-serenity
+git clone https://github.com/youmadefox-spec/investment-os-skill.git ~/.claude/skills/investment-os
 ```
 
 然后重启 Claude Code。
@@ -73,14 +79,14 @@ git clone https://github.com/youmadefox-spec/ai-botanic-picker-serenity-skill.gi
 如果你之前已经安装过，终端可能提示目录已存在。可以进入目录更新：
 
 ```bash
-cd ~/.codex/skills/ai-botanic-picker-serenity
+cd ~/.codex/skills/investment-os
 git pull
 ```
 
 如果你装在 Claude Code 目录，就用：
 
 ```bash
-cd ~/.claude/skills/ai-botanic-picker-serenity
+cd ~/.claude/skills/investment-os
 git pull
 ```
 
@@ -89,25 +95,25 @@ git pull
 ### 分析单个公司
 
 ```text
-使用 $ai-botanic-picker-serenity 分析某某公司。重点判断它是不是 AI 电源架构变化里的真实瓶颈供应商。
+使用 $investment-os 分析某某公司。重点判断它是不是 AI 电源架构变化里的真实瓶颈供应商。
 ```
 
 ### 分析一个主题
 
 ```text
-使用 $ai-botanic-picker-serenity 拆解 CPO / 光互连产业链，往上游找三层，列出可能的上市公司代理标的。
+使用 $investment-os 拆解 CPO / 光互连产业链，往上游找三层，列出可能的上市公司代理标的。
 ```
 
 ### 做证据审计
 
 ```text
-使用 $ai-botanic-picker-serenity 检查这个 AI 概念股有没有真实证据。请区分概念、认证、小批量出货和收入已经体现。
+使用 $investment-os 检查这个 AI 概念股有没有真实证据。请区分概念、认证、小批量出货和收入已经体现。
 ```
 
 ### 打分
 
 ```text
-使用 $ai-botanic-picker-serenity 给这个候选公司打分，分别输出 Industrial Bottleneck Score 和 Current Entry Score。
+使用 $investment-os 给这个候选公司打分，分别输出 Industrial Bottleneck Score 和 Current Entry Score。
 ```
 
 ## 输出通常会包含什么
